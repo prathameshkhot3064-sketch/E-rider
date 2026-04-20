@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalRide Connect - Carpooling Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0e1117;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    :root {
+      --green: #00e87b;
+      --green-dim: #00b85f;
+      --green-glow: rgba(0,232,123,0.18);
+      --surface: #161c27;
+      --surface2: #1e2636;
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f0f0;
+      --muted: #7a8899;
+      --radius: 14px;
+    }
+
+    .app { 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky; 
+      top: 0; 
+      z-index: 100;
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(14,17,23,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 20px; 
+      font-weight: 700; 
+      color: var(--green); 
+      letter-spacing: -0.5px; 
+      cursor: pointer;
+    }
+
+    .nav-logo span { 
+      color: #f0f0f0; 
+    }
+
+    .nav-links { 
+      display: flex; 
+      gap: 8px; 
+      align-items: center; 
+    }
+
+    .nav-btn {
+      background: none; 
+      border: none; 
+      color: var(--muted); 
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif; 
+      cursor: pointer; 
+      padding: 8px 16px;
+      border-radius: 8px; 
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active { 
+      color: var(--text); 
+      background: var(--surface2); 
+    }
+
+    .nav-cta {
+      background: var(--green); 
+      color: #0e1117; 
+      border: none; 
+      font-weight: 600;
+      font-size: 14px; 
+      font-family: 'DM Sans', sans-serif; 
+      cursor: pointer;
+      padding: 9px 20px; 
+      border-radius: 8px; 
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover { 
+      background: var(--green-dim); 
+      transform: translateY(-1px); 
+    }
+
+    .nav-user { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+    }
+
+    .avatar {
+      width: 36px; 
+      height: 36px; 
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), #00b85f);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-weight: 700; 
+      font-size: 14px; 
+      color: #0e1117;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 100px 32px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; 
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(0,232,123,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; 
+      align-items: center; 
+      gap: 6px;
+      background: var(--green-glow); 
+      border: 1px solid rgba(0,232,123,0.25);
+      color: var(--green); 
+      font-size: 13px; 
+      font-weight: 500;
+      padding: 6px 14px; 
+      border-radius: 20px; 
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .dot { 
+      width: 7px; 
+      height: 7px; 
+      border-radius: 50%; 
+      background: var(--green); 
+      animation: pulse 2s infinite; 
+    }
+
+    @keyframes pulse { 
+      0%,100%{opacity:1}
+      50%{opacity:.4} 
+    }
+
+    .hero h1 {
+      font-family: 'Sora', sans-serif; 
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 700; 
+      line-height: 1.1; 
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em { 
+      color: var(--green); 
+      font-style: normal; 
+    }
+
+    .hero p { 
+      font-size: 18px; 
+      color: var(--muted); 
+      max-width: 520px; 
+      margin: 0 auto 40px; 
+      line-height: 1.6; 
+    }
+
+    .hero-btns { 
+      display: flex; 
+      gap: 14px; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+    }
+
+    .btn-primary {
+      background: var(--green); 
+      color: #0e1117; 
+      border: none;
+      font-family: 'DM Sans', sans-serif; 
+      font-weight: 600; 
+      font-size: 16px;
+      padding: 14px 32px; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover { 
+      background: var(--green-dim); 
+      transform: translateY(-2px); 
+      box-shadow: 0 8px 24px rgba(0,232,123,0.25); 
+    }
+
+    .btn-outline {
+      background: none; 
+      border: 1px solid var(--border); 
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif; 
+      font-weight: 500; 
+      font-size: 16px;
+      padding: 14px 32px; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { 
+      border-color: rgba(255,255,255,0.2); 
+      background: var(--surface2); 
+    }
+
+    /* STATS */
+    .stats {
+      display: flex; 
+      justify-content: center; 
+      gap: 48px;
+      padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .stat { 
+      text-align: center; 
+    }
+
+    .stat-num { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 32px; 
+      font-weight: 700; 
+      color: var(--green); 
+    }
+
+    .stat-label { 
+      font-size: 13px; 
+      color: var(--muted); 
+      margin-top: 4px; 
+    }
+
+    /* SECTIONS */
+    .section { 
+      padding: 64px 32px; 
+      max-width: 1100px; 
+      margin: 0 auto; 
+      width: 100%;
+    }
+
+    .section-title {
+      font-family: 'Sora', sans-serif; 
+      font-size: 32px; 
+      font-weight: 700;
+      letter-spacing: -1px; 
+      margin-bottom: 8px;
+    }
+
+    .section-sub { 
+      color: var(--muted); 
+      font-size: 16px; 
+      margin-bottom: 40px; 
+    }
+
+    /* RIDE CARDS */
+    .ride-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+      gap: 16px; 
+    }
+
+    .ride-card {
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      border-radius: var(--radius); 
+      padding: 20px; 
+      transition: all 0.2s;
+      position: relative; 
+      overflow: hidden;
+    }
+
+    .ride-card::before {
+      content: ''; 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), transparent);
+    }
+
+    .ride-card:hover { 
+      border-color: rgba(0,232,123,0.3); 
+      transform: translateY(-2px); 
+    }
+
+    .ride-route {
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      margin-bottom: 14px;
+    }
+
+    .ride-city { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 17px; 
+      font-weight: 600; 
+    }
+
+    .ride-arrow { 
+      color: var(--green); 
+      font-size: 18px; 
+    }
+
+    .ride-meta { 
+      display: flex; 
+      gap: 12px; 
+      flex-wrap: wrap; 
+      margin-bottom: 16px; 
+    }
+
+    .pill {
+      background: var(--surface2); 
+      border: 1px solid var(--border);
+      border-radius: 20px; 
+      padding: 4px 12px; 
+      font-size: 12px; 
+      color: var(--muted);
+    }
+
+    .pill.green { 
+      background: var(--green-glow); 
+      border-color: rgba(0,232,123,0.25); 
+      color: var(--green); 
+    }
+
+    .ride-driver { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+      padding-top: 14px; 
+      border-top: 1px solid var(--border); 
+    }
+
+    .driver-av {
+      width: 30px; 
+      height: 30px; 
+      border-radius: 50%;
+      background: var(--surface2); 
+      border: 1px solid var(--border);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-size: 11px; 
+      font-weight: 600; 
+      color: var(--green);
+    }
+
+    .driver-name { 
+      font-size: 14px; 
+      font-weight: 500; 
+    }
+
+    .driver-contact { 
+      font-size: 12px; 
+      color: var(--muted); 
+    }
+
+    .book-btn {
+      margin-left: auto; 
+      background: var(--green); 
+      color: #0e1117;
+      border: none; 
+      font-weight: 600; 
+      font-size: 13px;
+      padding: 7px 16px; 
+      border-radius: 7px; 
+      cursor: pointer; 
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .book-btn:hover { 
+      background: var(--green-dim); 
+    }
+
+    /* SEARCH BAR */
+    .search-bar {
+      display: flex; 
+      gap: 10px; 
+      margin-bottom: 32px; 
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1; 
+      min-width: 160px;
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      color: var(--text); 
+      font-family: 'DM Sans', sans-serif; 
+      font-size: 15px;
+      padding: 12px 16px; 
+      border-radius: 10px; 
+      outline: none; 
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus { 
+      border-color: rgba(0,232,123,0.4); 
+    }
+
+    .search-input::placeholder { 
+      color: var(--muted); 
+    }
+
+    .search-go {
+      background: var(--green); 
+      color: #0e1117; 
+      border: none;
+      font-weight: 600; 
+      font-size: 15px; 
+      padding: 12px 24px;
+      border-radius: 10px; 
+      cursor: pointer; 
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .search-go:hover { 
+      background: var(--green-dim); 
+    }
+
+    /* FORM */
+    .form-card {
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      border-radius: var(--radius); 
+      padding: 32px; 
+      max-width: 560px;
+    }
+
+    .form-row { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 16px; 
+    }
+
+    .form-group { 
+      margin-bottom: 20px; 
+    }
+
+    label { 
+      display: block; 
+      font-size: 13px; 
+      color: var(--muted); 
+      margin-bottom: 7px; 
+      font-weight: 500; 
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--surface2); 
+      border: 1px solid var(--border);
+      color: var(--text); 
+      font-family: 'DM Sans', sans-serif; 
+      font-size: 15px;
+      padding: 12px 14px; 
+      border-radius: 10px; 
+      outline: none; 
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus { 
+      border-color: rgba(0,232,123,0.4); 
+    }
+
+    .form-input::placeholder { 
+      color: var(--muted); 
+    }
+
+    .form-submit {
+      width: 100%; 
+      background: var(--green); 
+      color: #0e1117; 
+      border: none;
+      font-family: 'DM Sans', sans-serif; 
+      font-weight: 700; 
+      font-size: 16px;
+      padding: 14px; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      transition: all 0.2s;
+      margin-top: 4px;
+    }
+
+    .form-submit:hover { 
+      background: var(--green-dim); 
+      transform: translateY(-1px); 
+    }
+
+    /* POPULAR ROUTES */
+    .routes-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+      gap: 14px; 
+    }
+
+    .route-card {
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      border-radius: var(--radius); 
+      padding: 18px 20px;
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      transition: all 0.2s; 
+      cursor: pointer;
+    }
+
+    .route-card:hover { 
+      border-color: rgba(0,232,123,0.3); 
+      background: var(--surface2); 
+    }
+
+    .route-icon { 
+      font-size: 22px; 
+    }
+
+    .route-text { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 15px; 
+      font-weight: 600; 
+    }
+
+    .route-sub { 
+      font-size: 12px; 
+      color: var(--muted); 
+      margin-top: 2px; 
+    }
+
+    /* SAFETY */
+    .safety-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+      gap: 16px; 
+    }
+
+    .safety-card {
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      border-radius: var(--radius); 
+      padding: 24px;
+    }
+
+    .safety-icon { 
+      font-size: 28px; 
+      margin-bottom: 12px; 
+    }
+
+    .safety-title { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 16px; 
+      font-weight: 600; 
+      margin-bottom: 6px; 
+    }
+
+    .safety-desc { 
+      font-size: 14px; 
+      color: var(--muted); 
+      line-height: 1.6; 
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,0.75);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      z-index: 1000; 
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      border-radius: 18px; 
+      padding: 36px; 
+      width: 100%; 
+      max-width: 420px;
+      position: relative;
+    }
+
+    .modal-title { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 26px; 
+      font-weight: 700; 
+      margin-bottom: 6px; 
+    }
+
+    .modal-sub { 
+      color: var(--muted); 
+      font-size: 14px; 
+      margin-bottom: 28px; 
+    }
+
+    .modal-close {
+      position: absolute; 
+      top: 16px; 
+      right: 16px;
+      background: var(--surface2); 
+      border: 1px solid var(--border);
+      color: var(--muted); 
+      width: 32px; 
+      height: 32px; 
+      border-radius: 50%;
+      cursor: pointer; 
+      font-size: 16px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { 
+      color: var(--text); 
+    }
+
+    .modal-tab-row { 
+      display: flex; 
+      gap: 0; 
+      margin-bottom: 24px; 
+      border-bottom: 1px solid var(--border); 
+    }
+
+    .modal-tab {
+      background: none; 
+      border: none; 
+      color: var(--muted); 
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; 
+      padding: 10px 20px; 
+      cursor: pointer; 
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px; 
+      transition: all 0.2s;
+    }
+
+    .modal-tab.active { 
+      color: var(--green); 
+      border-bottom-color: var(--green); 
+    }
+
+    .modal-switch { 
+      text-align: center; 
+      font-size: 14px; 
+      color: var(--muted); 
+      margin-top: 16px; 
+    }
+
+    .modal-switch a { 
+      color: var(--green); 
+      cursor: pointer; 
+      text-decoration: none; 
+    }
+
+    /* ALERT */
+    .alert {
+      padding: 12px 16px; 
+      border-radius: 10px; 
+      font-size: 14px; 
+      margin-bottom: 18px;
+      border: 1px solid;
+    }
+
+    .alert.success { 
+      background: rgba(0,232,123,0.1); 
+      border-color: rgba(0,232,123,0.3); 
+      color: #00e87b; 
+    }
+
+    .alert.error { 
+      background: rgba(255,80,80,0.1); 
+      border-color: rgba(255,80,80,0.3); 
+      color: #ff5050; 
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface); 
+      border-top: 1px solid var(--border);
+      padding: 48px 32px 24px; 
+      margin-top: auto;
+    }
+
+    .footer-inner { 
+      max-width: 1100px; 
+      margin: 0 auto; 
+    }
+
+    .footer-top { 
+      display: grid; 
+      grid-template-columns: 2fr 1fr 1fr; 
+      gap: 40px; 
+      margin-bottom: 36px; 
+    }
+
+    .footer-logo { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 18px; 
+      font-weight: 700; 
+      color: var(--green); 
+      margin-bottom: 12px; 
+    }
+
+    .footer-logo span { 
+      color: var(--text); 
+    }
+
+    .footer-desc { 
+      font-size: 14px; 
+      color: var(--muted); 
+      line-height: 1.7; 
+    }
+
+    .footer-heading { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 14px; 
+      font-weight: 600; 
+      margin-bottom: 14px; 
+      color: var(--text); 
+    }
+
+    .footer-link { 
+      display: block; 
+      font-size: 14px; 
+      color: var(--muted); 
+      margin-bottom: 8px; 
+      cursor: pointer; 
+      transition: color 0.2s; 
+    }
+
+    .footer-link:hover { 
+      color: var(--green); 
+    }
+
+    .footer-bottom { 
+      border-top: 1px solid var(--border); 
+      padding-top: 20px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      font-size: 13px; 
+      color: var(--muted); 
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 60px 32px 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      max-width: 100%;
+    }
+
+    .page-header-inner { 
+      max-width: 1100px; 
+      margin: 0 auto; 
+    }
+
+    .page-header h2 { 
+      font-family: 'Sora', sans-serif; 
+      font-size: 36px; 
+      font-weight: 700; 
+      letter-spacing: -1px; 
+      margin-bottom: 8px; 
+    }
+
+    .page-header p { 
+      color: var(--muted); 
+      font-size: 16px; 
+    }
+
+    .contact-grid { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 32px; 
+    }
+
+    .contact-info { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 16px; 
+    }
+
+    .contact-item {
+      background: var(--surface); 
+      border: 1px solid var(--border);
+      border-radius: var(--radius); 
+      padding: 20px 24px;
+      display: flex; 
+      align-items: center; 
+      gap: 16px;
+    }
+
+    .contact-ic { 
+      font-size: 24px; 
+    }
+
+    .contact-label { 
+      font-size: 12px; 
+      color: var(--muted); 
+      margin-bottom: 3px; 
+    }
+
+    .contact-val { 
+      font-size: 15px; 
+      font-weight: 500; 
+    }
+
+    .booked-banner {
+      position: fixed; 
+      bottom: 24px; 
+      right: 24px;
+      background: var(--green); 
+      color: #0e1117;
+      padding: 14px 20px; 
+      border-radius: 12px; 
+      font-weight: 600; 
+      font-size: 14px;
+      z-index: 999; 
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 8px 32px rgba(0,232,123,0.3);
+    }
+
+    @keyframes slideUp { 
+      from { opacity:0; transform:translateY(20px); } 
+      to { opacity:1; transform:translateY(0); } 
+    }
+
+    .hidden { 
+      display: none; 
+    }
+
+    /* BOOKINGS */
+    .bookings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 20px;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: all 0.2s;
+    }
+
+    .booking-card:hover {
+      border-color: rgba(0,232,123,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .status-badge {
+      display: inline-block;
+    }
+
+    @media (max-width: 640px) {
+      .nav { padding: 12px 16px; }
+      .hero { padding: 70px 16px 60px; }
+      .stats { flex-wrap: wrap; gap: 24px; }
+      .section { padding: 48px 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .bookings-grid { grid-template-columns: 1fr; }
+      .modal { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Navigation will be inserted here -->
+    <nav class="nav">
+      <div class="nav-logo" onclick="navigate('home')">
+        Local<span>Ride</span> Connect
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="navigate('home'); updateNavigation()">Home</button>
+        <button class="nav-btn" onclick="navigate('find'); updateNavigation()">Find a Ride</button>
+        <button class="nav-btn" onclick="navigate('offer'); updateNavigation()">Offer a Ride</button>
+        <button class="nav-btn" id="my-bookings-btn" onclick="navigate('bookings'); updateNavigation()" style="display: none;">My Bookings</button>
+        <button class="nav-btn" onclick="navigate('contact'); updateNavigation()">Contact</button>
+        <div id="nav-auth">
+          <button class="nav-cta" onclick="openAuthModal()">Login / Register</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content" style="flex: 1;"></div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <div class="footer-logo">Local<span>Ride</span> Connect</div>
+            <div class="footer-desc">A community-driven carpooling platform for daily commuters in Pune & PCMC. Share rides, reduce cost, and help the environment.</div>
+          </div>
+          <div>
+            <div class="footer-heading">Quick Links</div>
+            <span class="footer-link" onclick="navigate('home')">Home</span>
+            <span class="footer-link" onclick="navigate('find')">Find a Ride</span>
+            <span class="footer-link" onclick="navigate('offer')">Offer a Ride</span>
+            <span class="footer-link" onclick="navigate('contact')">Contact</span>
+          </div>
+          <div>
+            <div class="footer-heading">Popular Routes</div>
+            <span class="footer-link" onclick="navigate('find')">PCMC → Hinjewadi</span>
+            <span class="footer-link" onclick="navigate('find')">Nigdi → Shivajinagar</span>
+            <span class="footer-link" onclick="navigate('find')">Pimpri → Wakad</span>
+            <span class="footer-link" onclick="navigate('find')">Akurdi → Pune Stn</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 LocalRide Connect. All rights reserved.</span>
+          <span>Made with 💚 for Pune commuters</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeAuthModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+      <div class="modal-title" id="auth-title">Welcome back</div>
+      <div class="modal-sub" id="auth-sub">Sign in to your account</div>
+      <div class="modal-tab-row">
+        <button class="modal-tab active" id="login-tab" onclick="switchAuthTab('login')">Login</button>
+        <button class="modal-tab" id="register-tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+      <div id="auth-alert"></div>
+      <div id="name-group" class="form-group hidden">
+        <label>Full Name</label>
+        <input class="form-input" id="auth-name" placeholder="Rahul Sharma">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input class="form-input" id="auth-email" type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="form-input" id="auth-password" type="password" placeholder="••••••••">
+      </div>
+      <div id="phone-group" class="form-group hidden">
+        <label>Phone Number</label>
+        <input class="form-input" id="auth-phone" placeholder="98XXXXXXXX">
+      </div>
+      <button class="form-submit" onclick="handleAuth()" id="auth-submit">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal (NEW FEATURE) -->
+  <div id="booking-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeBookingModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeBookingModal()">✕</button>
+      <div class="modal-title">Confirm Your Booking</div>
+      <div class="modal-sub">Review ride details before confirming</div>
+      
+      <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+        <div style="margin-bottom: 12px;">
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 3px;">Route</div>
+          <div style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;" id="booking-route">PCMC → Hinjewadi</div>
+        </div>
+        <div style="border-top: 1px solid var(--border); padding-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 3px;">Time</div>
+            <div id="booking-time">9:00 AM</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 3px;">Date</div>
+            <div id="booking-date">21 Apr 2026</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 3px;">Driver</div>
+            <div id="booking-driver">Rahul S.</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 3px;">Contact</div>
+            <div id="booking-contact">9876543210</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Passenger Name</label>
+        <input class="form-input" id="passenger-name" placeholder="Your full name">
+      </div>
+      
+      <div class="form-group">
+        <label>Confirm Phone</label>
+        <input class="form-input" id="passenger-phone" placeholder="Your phone number">
+      </div>
+
+      <button class="form-submit" onclick="confirmBooking()">Confirm Booking</button>
+      <button class="btn-outline" style="width: 100%; margin-top: 10px; padding: 12px;" onclick="closeBookingModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Success Toast -->
+  <div id="toast" class="booked-banner hidden"></div>
+
+  <script>
+    // ── LOCAL STORAGE HELPERS ────────────────────────────────────────
+    const LS = {
+      get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+      set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+    };
+
+    // ── SEED DATA ────────────────────────────────────────────────────
+    const SEED_RIDES = [
+      { id: 1, from: "Nigdi", to: "Hinjewadi", time: "9:00 AM", seats: 2, driver: "Rahul S.", contact: "9876543210", date: "21 Apr 2026" },
+      { id: 2, from: "Akurdi", to: "Pune Station", time: "8:30 AM", seats: 1, driver: "Sneha P.", contact: "9823456789", date: "21 Apr 2026" },
+      { id: 3, from: "PCMC", to: "Hinjewadi", time: "8:00 AM", seats: 3, driver: "Amit K.", contact: "9812345678", date: "22 Apr 2026" },
+      { id: 4, from: "Pimpri", to: "Wakad", time: "7:45 AM", seats: 2, driver: "Priya M.", contact: "9834567890", date: "22 Apr 2026" },
+      { id: 5, from: "Nigdi", to: "Shivajinagar", time: "10:00 AM", seats: 1, driver: "Vikram T.", contact: "9845678901", date: "23 Apr 2026" },
+    ];
+
+    // ── STATE ────────────────────────────────────────────────────────
+    let currentPage = "home";
+    let currentUser = LS.get("lrc_session");
+    let currentAuthTab = "login";
+    let currentBooking = null;
+
+    // ── NAVIGATION ────────────────────────────────────────────────────
+    function navigate(page) {
+      currentPage = page;
+      renderPage();
+    }
+
+    function updateNavigation() {
+      const buttons = document.querySelectorAll(".nav-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      const pageMap = { home: 0, find: 1, offer: 2, bookings: 3, contact: 4 };
+      if (pageMap[currentPage] !== undefined) {
+        buttons[pageMap[currentPage]].classList.add("active");
+      }
+      
+      // Show/hide My Bookings button based on login status
+      const myBookingsBtn = document.getElementById("my-bookings-btn");
+      if (currentUser) {
+        myBookingsBtn.style.display = "inline-block";
+      } else {
+        myBookingsBtn.style.display = "none";
+      }
+      
+      updateUserNav();
+    }
+
+    function updateUserNav() {
+      const navAuth = document.getElementById("nav-auth");
+      if (currentUser) {
+        navAuth.innerHTML = `
+          <div class="nav-user">
+            <div class="avatar">${currentUser.name[0].toUpperCase()}</div>
+            <button class="nav-btn" onclick="logout()">Logout</button>
+          </div>
+        `;
+      } else {
+        navAuth.innerHTML = `<button class="nav-cta" onclick="openAuthModal()">Login / Register</button>`;
+      }
+    }
+
+    // ── AUTH MODAL ────────────────────────────────────────────────────
+    function openAuthModal() {
+      document.getElementById("auth-modal").classList.remove("hidden");
+      currentAuthTab = "login";
+      renderAuthModal();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function switchAuthTab(tab) {
+      currentAuthTab = tab;
+      renderAuthModal();
+    }
+
+    function renderAuthModal() {
+      const isLogin = currentAuthTab === "login";
+      document.getElementById("auth-title").textContent = isLogin ? "Welcome back" : "Join LocalRide";
+      document.getElementById("auth-sub").textContent = isLogin ? "Sign in to your account" : "Create your free account";
+      document.getElementById("login-tab").classList.toggle("active", isLogin);
+      document.getElementById("register-tab").classList.toggle("active", !isLogin);
+      document.getElementById("auth-submit").textContent = isLogin ? "Sign In" : "Create Account";
+      document.getElementById("name-group").classList.toggle("hidden", isLogin);
+      document.getElementById("phone-group").classList.toggle("hidden", isLogin);
+      document.getElementById("auth-alert").innerHTML = "";
+    }
+
+    function handleAuth() {
+      const email = document.getElementById("auth-email").value;
+      const password = document.getElementById("auth-password").value;
+      const alertDiv = document.getElementById("auth-alert");
+
+      if (currentAuthTab === "register") {
+        const name = document.getElementById("auth-name").value;
+        const phone = document.getElementById("auth-phone").value;
+        if (!name || !email || !password || !phone) {
+          alertDiv.innerHTML = '<div class="alert error">Please fill all fields.</div>';
+          return;
+        }
+        const users = LS.get("lrc_users") || [];
+        if (users.find(u => u.email === email)) {
+          alertDiv.innerHTML = '<div class="alert error">Email already registered.</div>';
+          return;
+        }
+        const newUser = { name, email, password, phone };
+        LS.set("lrc_users", [...users, newUser]);
+        LS.set("lrc_session", newUser);
+        currentUser = newUser;
+        alertDiv.innerHTML = '<div class="alert success">Registered successfully!</div>';
+        setTimeout(() => { closeAuthModal(); updateUserNav(); }, 900);
+      } else {
+        if (!email || !password) {
+          alertDiv.innerHTML = '<div class="alert error">Please enter email and password.</div>';
+          return;
+        }
+        const users = LS.get("lrc_users") || [];
+        const found = users.find(u => u.email === email && u.password === password);
+        if (!found) {
+          alertDiv.innerHTML = '<div class="alert error">Invalid email or password.</div>';
+          return;
+        }
+        LS.set("lrc_session", found);
+        currentUser = found;
+        alertDiv.innerHTML = `<div class="alert success">Welcome back, ${found.name}!</div>`;
+        setTimeout(() => { closeAuthModal(); updateUserNav(); }, 700);
+      }
+    }
+
+    function logout() {
+      LS.set("lrc_session", null);
+      currentUser = null;
+      updateUserNav();
+      navigate("home");
+    }
+
+    // ── BOOKING MODAL (NEW FEATURE) ────────────────────────────────
+    function openBookingModal(ride) {
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      currentBooking = ride;
+      document.getElementById("booking-route").textContent = `${ride.from} → ${ride.to}`;
+      document.getElementById("booking-time").textContent = ride.time;
+      document.getElementById("booking-date").textContent = ride.date;
+      document.getElementById("booking-driver").textContent = ride.driver;
+      document.getElementById("booking-contact").textContent = ride.contact;
+      document.getElementById("passenger-name").value = currentUser.name;
+      document.getElementById("passenger-phone").value = currentUser.phone || "";
+      document.getElementById("booking-modal").classList.remove("hidden");
+    }
+
+    function closeBookingModal() {
+      document.getElementById("booking-modal").classList.add("hidden");
+      currentBooking = null;
+    }
+
+    function confirmBooking() {
+      const passengerName = document.getElementById("passenger-name").value;
+      const passengerPhone = document.getElementById("passenger-phone").value;
+
+      if (!passengerName || !passengerPhone) {
+        alert("Please fill in all details");
+        return;
+      }
+
+      const bookings = LS.get("lrc_bookings") || [];
+      const newBooking = {
+        id: Date.now(),
+        rideId: currentBooking.id,
+        passengerName,
+        passengerPhone,
+        rideDetails: currentBooking,
+        bookedAt: new Date().toLocaleString()
+      };
+      LS.set("lrc_bookings", [...bookings, newBooking]);
+
+      showToast(`✅ Booked! ${currentBooking.driver} will contact you at ${passengerPhone}`);
+      closeBookingModal();
+    }
+
+    // ── TOAST NOTIFICATION ─────────────────────────────────────────
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    // ── PAGE RENDERING ──────────────────────────────────────────────
+    function renderPage() {
+      const content = document.getElementById("content");
+      updateNavigation();
+
+      switch (currentPage) {
+        case "home":
+          content.innerHTML = renderHome();
+          break;
+        case "find":
+          content.innerHTML = renderFind();
+          break;
+        case "offer":
+          content.innerHTML = renderOffer();
+          break;
+        case "bookings":
+          content.innerHTML = renderBookings();
+          break;
+        case "contact":
+          content.innerHTML = renderContact();
+          break;
+      }
+    }
+
+    function renderHome() {
+      return `
+        <div class="hero">
+          <div class="hero-badge"><span class="dot"></span> Available in PCMC &amp; Pune</div>
+          <h1>Share your ride,<br><em>save your cost.</em></h1>
+          <p>Connect with local commuters in Pune &amp; PCMC. Find or offer rides for your daily travel — simple, safe, and affordable.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="navigate('find')">Find a Ride</button>
+            <button class="btn-outline" onclick="${currentUser ? "navigate('offer')" : "openAuthModal()"}">Offer a Ride</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">1,200+</div>
+            <div class="stat-label">Registered Users</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">480+</div>
+            <div class="stat-label">Rides Completed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">₹3.2L+</div>
+            <div class="stat-label">Fuel Cost Saved</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">38 Tons</div>
+            <div class="stat-label">CO₂ Reduced</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Popular Routes</div>
+          <div class="section-sub">Most searched corridors in Pune &amp; PCMC</div>
+          <div class="routes-grid">
+            <div class="route-card" onclick="navigate('find')">
+              <div class="route-icon">🏢</div>
+              <div><div class="route-text">PCMC → Hinjewadi</div><div class="route-sub">IT Hub Corridor</div></div>
+            </div>
+            <div class="route-card" onclick="navigate('find')">
+              <div class="route-icon">🚉</div>
+              <div><div class="route-text">Nigdi → Shivajinagar</div><div class="route-sub">Daily Commute</div></div>
+            </div>
+            <div class="route-card" onclick="navigate('find')">
+              <div class="route-icon">🏭</div>
+              <div><div class="route-text">Pimpri → Wakad</div><div class="route-sub">Industrial Belt</div></div>
+            </div>
+            <div class="route-card" onclick="navigate('find')">
+              <div class="route-icon">🎓</div>
+              <div><div class="route-text">Akurdi → Pune Station</div><div class="route-sub">Student Route</div></div>
+            </div>
+            <div class="route-card" onclick="navigate('find')">
+              <div class="route-icon">🏥</div>
+              <div><div class="route-text">Chinchwad → Kothrud</div><div class="route-sub">Cross-City</div></div>
+            </div>
+            <div class="route-card" onclick="navigate('find')">
+              <div class="route-icon">🛍️</div>
+              <div><div class="route-text">Ravet → FC Road</div><div class="route-sub">Weekend Route</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+          <div class="section">
+            <div class="section-title">Your Safety Matters</div>
+            <div class="section-sub">We prioritise your safety with every ride</div>
+            <div class="safety-grid">
+              <div class="safety-card">
+                <div class="safety-icon">🪪</div>
+                <div class="safety-title">Verify Details</div>
+                <div class="safety-desc">Always check driver name, vehicle number, and contact before boarding.</div>
+              </div>
+              <div class="safety-card">
+                <div class="safety-icon">📤</div>
+                <div class="safety-title">Share Trip Info</div>
+                <div class="safety-desc">Send your ride details to a trusted family member or friend.</div>
+              </div>
+              <div class="safety-card">
+                <div class="safety-icon">☀️</div>
+                <div class="safety-title">Travel Safely</div>
+                <div class="safety-desc">Prefer daytime rides; share live location during travel.</div>
+              </div>
+              <div class="safety-card">
+                <div class="safety-icon">⭐</div>
+                <div class="safety-title">Rate Your Ride</div>
+                <div class="safety-desc">Leave honest feedback to help the community stay safe.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFind() {
+      const rides = [...SEED_RIDES, ...(LS.get("lrc_rides") || [])];
+      return `
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h2>Find a Ride</h2>
+            <p>Browse available rides near you in Pune &amp; PCMC</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="search-bar">
+            <input class="search-input" id="search-from" placeholder="From (e.g. Nigdi)">
+            <input class="search-input" id="search-to" placeholder="To (e.g. Hinjewadi)">
+            <button class="search-go" onclick="performSearch()">Search</button>
+            <button class="btn-outline" style="padding: 12px 20px; font-size: 14px; border-radius: 10px;" onclick="clearSearch()">Clear</button>
+          </div>
+          <div id="rides-container" class="ride-grid">
+            ${rides.map(r => `
+              <div class="ride-card">
+                <div class="ride-route">
+                  <span class="ride-city">${r.from}</span>
+                  <span class="ride-arrow">→</span>
+                  <span class="ride-city">${r.to}</span>
+                </div>
+                <div class="ride-meta">
+                  <span class="pill">🕐 ${r.time}</span>
+                  <span class="pill green">💺 ${r.seats} seat${r.seats > 1 ? 's' : ''}</span>
+                  <span class="pill">📅 ${r.date}</span>
+                </div>
+                <div class="ride-driver">
+                  <div class="driver-av">${r.driver[0]}</div>
+                  <div>
+                    <div class="driver-name">${r.driver}</div>
+                    <div class="driver-contact">${r.contact}</div>
+                  </div>
+                  <button class="book-btn" onclick='openBookingModal(${JSON.stringify(r)})'>Book</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function performSearch() {
+      const from = document.getElementById("search-from").value.toLowerCase();
+      const to = document.getElementById("search-to").value.toLowerCase();
+      const rides = [...SEED_RIDES, ...(LS.get("lrc_rides") || [])];
+      const filtered = rides.filter(r =>
+        (!from || r.from.toLowerCase().includes(from)) &&
+        (!to || r.to.toLowerCase().includes(to))
+      );
+      const container = document.getElementById("rides-container");
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align: center; color: var(--muted); padding: 60px 0; font-size: 16px; grid-column: 1/-1;">No rides found. Try a different route!</div>';
+      } else {
+        container.innerHTML = filtered.map(r => `
+          <div class="ride-card">
+            <div class="ride-route">
+              <span class="ride-city">${r.from}</span>
+              <span class="ride-arrow">→</span>
+              <span class="ride-city">${r.to}</span>
+            </div>
+            <div class="ride-meta">
+              <span class="pill">🕐 ${r.time}</span>
+              <span class="pill green">💺 ${r.seats} seat${r.seats > 1 ? 's' : ''}</span>
+              <span class="pill">📅 ${r.date}</span>
+            </div>
+            <div class="ride-driver">
+              <div class="driver-av">${r.driver[0]}</div>
+              <div>
+                <div class="driver-name">${r.driver}</div>
+                <div class="driver-contact">${r.contact}</div>
+              </div>
+              <button class="book-btn" onclick='openBookingModal(${JSON.stringify(r)})'>Book</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("search-from").value = "";
+      document.getElementById("search-to").value = "";
+      navigate("find");
+    }
+
+    function renderOffer() {
+      return `
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h2>Offer a Ride</h2>
+            <p>Share your journey and help others commute while splitting fuel cost</p>
+          </div>
+        </div>
+        <div class="section">
+          ${!currentUser ? '<div class="alert error" style="max-width: 560px; margin-bottom: 24px;">Please <span style="color: var(--green); cursor: pointer;" onclick="openAuthModal()">login or register</span> to offer a ride.</div>' : ''}
+          <div class="form-card">
+            <div id="offer-alert"></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Departure City</label>
+                <input class="form-input" id="offer-from" placeholder="e.g. Nigdi">
+              </div>
+              <div class="form-group">
+                <label>Destination</label>
+                <input class="form-input" id="offer-to" placeholder="e.g. Hinjewadi">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Departure Time</label>
+                <input class="form-input" id="offer-time" type="time">
+              </div>
+              <div class="form-group">
+                <label>Date</label>
+                <input class="form-input" id="offer-date" type="date">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Available Seats</label>
+                <input class="form-input" id="offer-seats" type="number" min="1" max="6" placeholder="1 – 6">
+              </div>
+              <div class="form-group">
+                <label>Contact Number</label>
+                <input class="form-input" id="offer-contact" placeholder="98XXXXXXXX">
+              </div>
+            </div>
+            <button class="form-submit" onclick="submitOffer()">Post My Ride</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitOffer() {
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      const from = document.getElementById("offer-from").value;
+      const to = document.getElementById("offer-to").value;
+      const time = document.getElementById("offer-time").value;
+      const date = document.getElementById("offer-date").value;
+      const seats = document.getElementById("offer-seats").value;
+      const contact = document.getElementById("offer-contact").value;
+
+      if (!from || !to || !time || !date || !seats || !contact) {
+        document.getElementById("offer-alert").innerHTML = '<div class="alert error">Please fill in all fields.</div>';
+        return;
+      }
+
+      const rides = LS.get("lrc_rides") || [];
+      const newRide = {
+        id: Date.now(),
+        from, to, time, date,
+        seats: parseInt(seats),
+        driver: currentUser.name,
+        contact
+      };
+      LS.set("lrc_rides", [...rides, newRide]);
+      document.getElementById("offer-alert").innerHTML = '<div class="alert success">Your ride has been posted! Others can now find and book it.</div>';
+      document.getElementById("offer-from").value = "";
+      document.getElementById("offer-to").value = "";
+      document.getElementById("offer-time").value = "";
+      document.getElementById("offer-date").value = "";
+      document.getElementById("offer-seats").value = "";
+      document.getElementById("offer-contact").value = "";
+      showToast("✅ Ride posted successfully!");
+    }
+
+    function renderBookings() {
+      if (!currentUser) {
+        return `
+          <div class="page-header">
+            <div class="page-header-inner">
+              <h2>My Bookings</h2>
+              <p>View and manage your booked rides</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="alert error">Please <span style="color: var(--green); cursor: pointer;" onclick="openAuthModal()">login</span> to view your bookings.</div>
+          </div>
+        `;
+      }
+
+      const bookings = LS.get("lrc_bookings") || [];
+      const userBookings = bookings.filter(b => b.rideDetails.driver !== currentUser.name);
+
+      return `
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h2>My Bookings</h2>
+            <p>View all your booked rides</p>
+          </div>
+        </div>
+        <div class="section">
+          ${userBookings.length === 0 ? `
+            <div style="text-align: center; color: var(--muted); padding: 60px 0; font-size: 16px;">
+              <div style="font-size: 48px; margin-bottom: 16px;">📭</div>
+              No bookings yet. <span style="color: var(--green); cursor: pointer;" onclick="navigate('find')">Book a ride</span> to get started!
+            </div>
+          ` : `
+            <div class="bookings-grid">
+              ${userBookings.map(booking => `
+                <div class="booking-card">
+                  <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                    <div>
+                      <div style="font-size: 12px; color: var(--muted); margin-bottom: 4px;">BOOKING ID</div>
+                      <div style="font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 600; color: var(--green);">#${booking.id}</div>
+                    </div>
+                    <span class="status-badge" style="background: rgba(0,232,123,0.15); border: 1px solid rgba(0,232,123,0.3); color: var(--green); padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 600;">✓ Confirmed</span>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;">
+                    <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">RIDE DETAILS</div>
+                    <div class="ride-route" style="margin-bottom: 12px;">
+                      <span class="ride-city" style="font-size: 18px;">${booking.rideDetails.from}</span>
+                      <span class="ride-arrow">→</span>
+                      <span class="ride-city" style="font-size: 18px;">${booking.rideDetails.to}</span>
+                    </div>
+                    <div class="ride-meta">
+                      <span class="pill">🕐 ${booking.rideDetails.time}</span>
+                      <span class="pill">📅 ${booking.rideDetails.date}</span>
+                    </div>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;">
+                    <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">DRIVER INFORMATION</div>
+                    <div class="ride-driver" style="padding-top: 0; border-top: none;">
+                      <div class="driver-av">${booking.rideDetails.driver[0]}</div>
+                      <div>
+                        <div class="driver-name">${booking.rideDetails.driver}</div>
+                        <div class="driver-contact">📞 ${booking.rideDetails.contact}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                    <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">YOUR DETAILS</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                      <div>
+                        <div style="font-size: 11px; color: var(--muted);">Passenger Name</div>
+                        <div style="font-size: 14px; font-weight: 500;">${booking.passengerName}</div>
+                      </div>
+                      <div>
+                        <div style="font-size: 11px; color: var(--muted);">Phone</div>
+                        <div style="font-size: 14px; font-weight: 500;">${booking.passengerPhone}</div>
+                      </div>
+                      <div>
+                        <div style="font-size: 11px; color: var(--muted);">Booked On</div>
+                        <div style="font-size: 14px; font-weight: 500;">${booking.bookedAt}</div>
+                      </div>
+                      <div>
+                        <div style="font-size: 11px; color: var(--muted);">Seats</div>
+                        <div style="font-size: 14px; font-weight: 500;">💺 1 seat</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="btn-outline" style="width: 100%; margin-top: 16px; padding: 10px;" onclick="cancelBooking(${booking.id})">Cancel Booking</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function cancelBooking(bookingId) {
+      if (confirm('Are you sure you want to cancel this booking?')) {
+        let bookings = LS.get("lrc_bookings") || [];
+        bookings = bookings.filter(b => b.id !== bookingId);
+        LS.set("lrc_bookings", bookings);
+        showToast("❌ Booking cancelled");
+        navigate("bookings");
+      }
+    }
+
+    function renderContact() {
+      return `
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h2>Contact Us</h2>
+            <p>We'd love to hear from you — reach out any time</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-ic">📧</div>
+                <div>
+                  <div class="contact-label">Email</div>
+                  <div class="contact-val">support@localrideconnect.in</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-ic">📞</div>
+                <div>
+                  <div class="contact-label">Phone</div>
+                  <div class="contact-val">+91 98765 43210</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-ic">📍</div>
+                <div>
+                  <div class="contact-label">Location</div>
+                  <div class="contact-val">PCMC, Pune – Maharashtra</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-ic">🕐</div>
+                <div>
+                  <div class="contact-label">Hours</div>
+                  <div class="contact-val">Mon–Sat, 9 AM to 6 PM</div>
+                </div>
+              </div>
+            </div>
+            <div class="form-card" style="height: fit-content;">
+              <div id="contact-alert"></div>
+              <div class="form-group">
+                <label>Your Name</label>
+                <input class="form-input" id="contact-name" placeholder="Rahul Sharma">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input class="form-input" id="contact-email" type="email" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea class="form-input" id="contact-msg" rows="5" placeholder="How can we help?" style="resize: vertical;"></textarea>
+              </div>
+              <button class="form-submit" onclick="sendContact()">Send Message</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendContact() {
+      const name = document.getElementById("contact-name").value;
+      const email = document.getElementById("contact-email").value;
+      const msg = document.getElementById("contact-msg").value;
+
+      if (!name || !email || !msg) {
+        document.getElementById("contact-alert").innerHTML = '<div class="alert error">Please fill in all fields.</div>';
+        return;
+      }
+
+      document.getElementById("contact-alert").innerHTML = '<div class="alert success">Message sent! We\'ll get back to you soon.</div>';
+      document.getElementById("contact-name").value = "";
+      document.getElementById("contact-email").value = "";
+      document.getElementById("contact-msg").value = "";
+      setTimeout(() => {
+        document.getElementById("contact-alert").innerHTML = "";
+      }, 4000);
+    }
+
+    // ── INITIALIZE ──────────────────────────────────────────────────
+    renderPage();
+  </script>
+</body>
+</html>
